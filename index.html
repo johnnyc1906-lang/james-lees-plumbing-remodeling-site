@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>James Lee's Plumbing & Remodeling | Stratford, CT</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue-dark: #0a1628;
+    --blue-mid: #1a3a5c;
+    --blue-accent: #1e6fbf;
+    --blue-light: #2e90e5;
+    --orange: #e87722;
+    --orange-light: #f5a94e;
+    --white: #ffffff;
+    --gray-light: #f4f7fb;
+    --gray-mid: #dce4ef;
+    --gray-text: #4a5568;
+    --text-dark: #1a202c;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Open Sans', sans-serif;
+    color: var(--text-dark);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ========== HEADER / NAV ========== */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(10, 22, 40, 0.97);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--orange);
+    padding: 0 2rem;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, var(--orange), var(--orange-light));
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    flex-shrink: 0;
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .logo-name {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: clamp(0.8rem, 2vw, 1rem);
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+
+  .logo-sub {
+    font-size: clamp(0.6rem, 1.5vw, 0.72rem);
+    color: var(--orange-light);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 0.2rem;
+    align-items: center;
+  }
+
+  nav ul li a {
+    text-decoration: none;
+    color: var(--gray-mid);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    transition: color 0.3s, background 0.3s;
+    display: block;
+  }
+
+  nav ul li a:hover {
+    color: var(--orange-light);
+    background: rgba(232, 119, 34, 0.12);
+  }
+
+  .nav-cta a {
+    background: linear-gradient(135deg, var(--orange), var(--orange-light)) !important;
+    color: white !important;
+    padding: 0.55rem 1.1rem !important;
+    border-radius: 6px !important;
+  }
+
+  .nav-cta a:hover {
+    background: linear-gradient(135deg, var(--orange-light), var(--orange)) !important;
+    transform: translateY(-1px);
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 26px;
+    height: 3px;
+    background: var(--white);
+    border-radius: 3px;
+    transition: all 0.3s;
+  }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 70px; left: 0; right: 0;
+    background: rgba(10, 22, 40, 0.98);
+    z-index: 999;
+    padding: 1.5rem 2rem;
+    border-bottom: 2px solid var(--orange);
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .mobile-menu.open { display: flex; }
+
+  .mobile-menu a {
+    text-decoration: none;
+    color: var(--gray-mid);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.9rem 1rem;
+    border-radius: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    transition: color 0.3s, background 0.3s;
+    display: block;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  .mobile-menu a:hover { color: var(--orange-light); background: rgba(232,119,34,0.1); }
+
+  .mobile-menu .mob-call {
+    background: linear-gradient(135deg, var(--orange), var(--orange-light));
+    color: white !important;
+    text-align: center;
+    justify-content: center;
+    border-radius: 8px;
+    margin-top: 0.5rem;
+    border-bottom: none !important;
+  }
+
+  /* ========== HERO ========== */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--blue-dark) 0%, var(--blue-mid) 45%, #0e2a47 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 2rem 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 800px 600px at 70% 30%, rgba(30,111,191,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 600px 400px at 20% 80%, rgba(232,119,34,0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-pipe-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .hero-pipe-bg::before {
+    content: '';
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border: 60px solid rgba(30,111,191,0.06);
+    border-radius: 50%;
+    top: -200px;
+    right: -150px;
+  }
+
+  .hero-pipe-bg::after {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border: 40px solid rgba(232,119,34,0.07);
+    border-radius: 50%;
+    bottom: -100px;
+    left: -100px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 860px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(232,119,34,0.2);
+    border: 1px solid rgba(232,119,34,0.5);
+    color: var(--orange-light);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.45rem 1.2rem;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 1.2rem;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+  }
+
+  .hero-title span {
+    background: linear-gradient(135deg, var(--orange), var(--orange-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: rgba(220,228,239,0.9);
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.4);
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, var(--orange), var(--orange-light));
+    color: white;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.9rem 2rem;
+    border-radius: 8px;
+    min-height: 52px;
+    transition: all 0.3s;
+    box-shadow: 0 6px 20px rgba(232,119,34,0.4);
+    letter-spacing: 0.04em;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(232,119,34,0.5);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255,255,255,0.1);
+    border: 2px solid rgba(255,255,255,0.35);
+    color: white;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.9rem 2rem;
+    border-radius: 8px;
+    min-height: 52px;
+    transition: all 0.3s;
+    backdrop-filter: blur(6px);
+    letter-spacing: 0.04em;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(255,255,255,0.18);
+    border-color: rgba(255,255,255,0.6);
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    justify-content: center;
+    margin-top: 3.5rem;
+    flex-wrap: wrap;
+  }
+
+  .stat-item {
+    text-align: center;
+    color: white;
+  }
+
+  .stat-num {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    color: var(--orange-light);
+    display: block;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    color: rgba(220,228,239,0.75);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+  }
+
+  .stat-divider {
+    width: 1px;
+    height: 50px;
+    background: rgba(255,255,255,0.2);
+    align-self: center;
+  }
+
+  /* ========== SECTION COMMONS ========== */
+  section { scroll-margin-top: 70px; }
+
+  .section-label {
+    display: inline-block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    color: var(--text-dark);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .section-desc {
+    font-size: clamp(0.95rem, 2vw, 1.05rem);
+    color: var(--gray-text);
+    line-height: 1.75;
+    max-width: 640px;
+  }
+
+  /* ========== ABOUT ========== */
+  #about {
+    padding: 100px 2rem;
+    background: var(--gray-light);
+  }
+
+  .about-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-graphic {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-mid) 60%, var(--blue-accent) 100%);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+    padding: 2.5rem;
+    box-shadow: 0 20px 60px rgba(10,22,40,0.25);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-graphic::before {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border: 40px solid rgba(255,255,255,0.04);
+    border-radius: 50%;
+    top: -100px;
+    right: -80px;
+  }
+
+  .about-icon-large {
+    width: 90px;
+    height: 90px;
+    background: linear-gradient(135deg, var(--orange), var(--orange-light));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .about-graphic-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: white;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  }
+
+  .about-graphic-sub {
+    font-size: 0.9rem;
+    color: rgba(220,228,239,0.8);
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .badge-float {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    background: linear-gradient(135deg, var(--orange), var(--orange-light));
+    color: white;
+    border-radius: 12px;
+    padding: 1rem 1.4rem;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(232,119,34,0.45);
+    z-index: 2;
+  }
+
+  .badge-float strong {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    display: block;
+    line-height: 1;
+  }
+
+  .badge-float span {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    opacity: 0.9;
+  }
+
+  .about-text { }
+
+  .about-text .section-desc {
+    margin-bottom: 1.5rem;
+    max-width: 100%;
+  }
+
+  .about-highlights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1.8rem 0;
+  }
+
+  .highlight-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 1rem;
+    background: white;
+    border-radius: 10px;
+    border-left: 3px solid var(--orange);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  .highlight-icon {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--blue-accent), var(--blue-light));
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    color: white;
+    font-weight: bold;
+  }
+
+  .highlight-info strong {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--text-dark);
+    display: block;
+  }
+
+  .highlight-info span {
+    font-size: 0.78rem;
+    color: var(--gray-text);
+  }
+
+  .rating-block {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: white;
+    border-radius: 12px;
+    padding: 1.2rem 1.5rem;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    width: fit-content;
+    margin-top: 0.5rem;
+  }
+
+  .stars {
+    display: flex;
+    gap: 3px;
+  }
+
+  .star {
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+
+  .star-full { background: var(--orange); }
+  .star-half {
+    background: linear-gradient(90deg, var(--orange) 50%, var(--gray-mid) 50%);
+  }
+  .star-empty { background: var(--gray-mid); }
+
+  .rating-text strong {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--text-dark);
+    display: block;
+  }
+
+  .rating-text small {
+    font-size: 0.78rem;
+    color: var(--gray-text);
+  }
+
+  /* ========== SERVICES ========== */
+  #services {
+    padding: 100px 2rem;
+    background: var(--white);
+  }
+
+  .services-header {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 4rem;
+  }
+
+  .services-header .section-desc {
+    margin: 0 auto;
+  }
+
+  .services-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.8rem;
+  }
+
+  .service-card {
+    background: var(--gray-light);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--orange), var(--orange-light));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+    border-color: rgba(232,119,34,0.2);
+  }
+
+  .service-card:hover::before { opacity: 1; }
+
+  .service-icon {
+    width: 58px;
+    height: 58px;
+    background: linear-gradient(135deg, var(--blue-dark), var(--blue-mid));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.2rem;
+    font-size: 1.6rem;
+    color: white;
+    position: relative;
+  }
+
+  .service-icon-inner {
+    font-size: 1.5rem;
+  }
+
+  .service-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--text-dark);
+    margin-bottom: 0.6rem;
+  }
+
+  .service-desc {
+    font-size: 0.9rem;
+    color: var(--gray-text);
+    line-height: 1.7;
+  }
+
+  /* ========== GALLERY ========== */
+  #gallery {
+    padding: 100px 2rem;
+    background: var(--blue-dark);
+  }
+
+  .gallery-header {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 4rem;
+  }
+
+  .gallery-header .section-label { color: var(--orange-light); }
+
+  .gallery-header .section-title { color: var(--white); }
+
+  .gallery-header .section-desc { color: rgba(220,228,239,0.8); margin: 0 auto; }
+
+  .gallery-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .gallery-card {
+    background: var(--blue-mid);
+    border-radius: 14px;
+    height: 240px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 2rem;
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: all 0.3s;
+  }
+
+  .gallery-card:hover {
+    transform: scale(1.03);
+    border-color: rgba(232,119,34,0.4);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+
+  .gallery-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, var(--orange), var(--orange-light));
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 800;
+    font-family: 'Montserrat', sans-serif;
+    color: white;
+    box-shadow: 0 6px 20px rgba(232,119,34,0.4);
+  }
+
+  .gallery-label {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: rgba(220,228,239,0.9);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .gallery-note {
+    text-align: center;
+    margin-top: 2.5rem;
+    color: rgba(220,228,239,0.55);
+    font-size: 0.85rem;
+    font-style: italic;
+  }
+
+  /* ========== HOURS ========== */
+  #hours {
+    padding: 100px 2rem;
+    background: var(--gray-light);
+  }
+
+  .hours-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .hours-info { }
+
+  .hours-table-wrap {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  }
+
+  .hours-header-bar {
+    background: linear-gradient(135deg, var(--blue-dark), var(--blue-mid));
+    padding: 1.2rem 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .hours-header-bar h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    color: white;
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .hours-dot {
+    width: 10px;
+    height: 10px;
+    background: var(--orange);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.3); }
+  }
+
+  table.hours-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  table.hours-table tr {
+    border-bottom: 1px solid var(--gray-mid);
+    transition: background 0.2s;
+  }
+
+  table.hours-table tr:last-child { border-bottom: none; }
+  table.hours-table tr:hover { background: var(--gray-light); }
+
+  table.hours-table td {
+    padding: 1rem 1.8rem;
+    font-size: 0.92rem;
+  }
+
+  table.hours-table td:first-child {
+    font-weight: 600;
+    color: var(--text-dark);
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  table.hours-table td:last-child {
+    text-align: right;
+    color: var(--gray-text);
+  }
+
+  .open-badge {
+    display: inline-block;
+    background: rgba(46, 160, 67, 0.12);
+    color: #1a7a35;
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .closed-badge {
+    display: inline-block;
+    background: rgba(180,35,35,0.1);
+    color: #b42323;
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .hours-cta {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, var(--blue-dark), var(--blue-mid));
+    border-radius: 12px;
+    text-align: center;
+  }
+
+  .hours-cta p {
+    color: rgba(220,228,239,0.85);
+    font-size: 0.9rem;
+    margin-bottom: 0.8rem;
+  }
+
+  /* ========== CONTACT ========== */
+  #contact {
+    padding: 100px 2rem;
+    background: linear-gradient(160deg, var(--blue-dark) 0%, var(--blue-mid) 100%);
+  }
+
+  .contact-header {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 4rem;
+  }
+
+  .contact-header .section-label { color: var(--orange-light); }
+  .contact-header .section-title { color: var(--white); }
+  .contact-header .section-desc { color: rgba(220,228,239,0.8); margin: 0 auto; }
+
+  .contact-grid {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .contact-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 2.2rem;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s;
+  }
+
+  .contact-card:hover {
+    background: rgba(255,255,255,0.11);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+  }
+
+  .contact-card-icon {
+    width: 68px;
+    height: 68px;
+    background: linear-gradient(135deg, var(--orange), var(--orange-light));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin: 0 auto 1.2rem;
+    box-shadow: 0 6px 20px rgba(232,119,34,0.35);
+    color: white;
+    font-weight: bold;
+  }
+
+  .contact-card h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--white);
+    margin-bottom: 0.6rem;
+  }
+
+  .contact-card p {
+    font-size: 0.9rem;
+    color: rgba(220,228,239,0.75);
+    margin-bottom: 1.2rem;
+    line-height: 1.6;
+  }
+
+  .btn-contact-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, var(--orange), var(--orange-light));
+    color: white;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0.8rem 1.6rem;
+    border-radius: 8px;
+    min-height: 48px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 14px rgba(232,119,34,0.35);
+    width: 100%;
+    letter-spacing: 0.04em;
+  }
+
+  .btn-contact-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(232,119,34,0.5);
+  }
+
+  .btn-contact-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: rgba(255,255,255,0.12);
+    border: 2px solid rgba(255,255,255,0.3);
+    color: white;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0.8rem 1.6rem;
+    border-radius: 8px;
+    min-height: 48px;
+    transition: all 0.3s;
+    width: 100%;
+    letter-spacing: 0.04em;
+  }
+
+  .btn-contact-secondary:hover {
+    background: rgba(255,255,255,0.2);
+    border-color: rgba(255,255,255,0.6);
+    transform: translateY(-2px);
+  }
+
+  .contact-address-block {
+    max-width: 900px;
+    margin: 2rem auto 0;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .contact-address-block p {
+    color: rgba(220,228,239,0.8);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .contact-address-block strong {
+    color: white;
+    font-weight: 700;
+  }
+
+  /* ========== FOOTER ========== */
+  footer {
+    background: #060e1b;
+    padding: 60px 2rem 0;
+    border-top: 2px solid var(--orange);
+  }
+
+  .footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1.4fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .footer-brand .logo-name { font-size: 1rem; }
+
+  .footer-desc {
+    font-size: 0.88rem;
+    color: rgba(220,228,239,0.6);
+    line-height: 1.7;
+    margin-top: 1rem;
+    max-width: 280px;
+  }
+
+  .footer-col h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--orange-light);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.2rem;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .footer-links li a {
+    text-decoration: none;
+    color: rgba(220,228,239,0.65);
+    font-size: 0.88rem;
+    transition: color 0.3s;
+    display: block;
+    padding: 0.15rem 0;
+  }
+
+  .footer-links li a:hover { color: var(--orange-light); }
+
+  .footer-contact-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .footer-contact-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    font-size: 0.88rem;
+    color: rgba(220,228,239,0.65);
+    line-height: 1.5;
+  }
+
+  .footer-contact-list li a {
+    color: rgba(220,228,239,0.65);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer-contact-list li a:hover { color: var(--orange-light); }
+
+  .footer-icon {
+    width: 22px;
+    height: 22px;
+    background: var(--blue-mid);
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+    color: var(--orange-light);
+    font-weight: 800;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-copyright {
+    font-size: 0.82rem;
+    color: rgba(220,228,239,0.4);
+  }
+
+  .footer-tagline {
+    font-size: 0.82rem;
+    color: rgba(220,228,239,0.4);
+  }
+
+  .footer-tagline span {
+    color: var(--orange-light);
+    font-weight: 700;
+  }
+
+  /* ========== SVG ICONS as CSS shapes ========== */
+  .icon-phone::before { content: "📞"; }
+  .icon-map::before { content: "📍"; }
+  .icon-clock::before { content: "🕐"; }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 1024px) {
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    .about-container { gap: 2.5rem; }
+  }
+
+  @media (max-width: 768px) {
+    nav ul, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+
+    .hero-stats { gap: 1.5rem; }
+    .stat-divider { display: none; }
+
+    .about-container {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .about-highlights { grid-template-columns: 1fr; }
+
+    .services-grid { grid-template-columns: 1fr; }
+
+    .gallery-grid { grid-template-columns: 1fr; }
+
+    .hours-container {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .footer-bottom {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .badge-float {
+      right: 0;
+      bottom: -15px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero-buttons { flex-direction: column; align-items: center; }
+    .btn-primary, .btn-secondary {
+      width: 100%;
+      max-width: 320px;
+      justify-content: center;
+    }
+    header { padding: 0 1rem; }
+    .logo-sub { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header>
+  <a href="#hero" class="logo" onclick="document.getElementById('hero').scrollIntoView({behavior:'smooth'}); return false;">
+    <div class="logo-icon">JL</div>
+    <div class="logo-text">
+      <span class="logo-name">James Lee's Plumbing</span>
+      <span class="logo-sub">& Remodeling · Stratford, CT</span>
+    </div>
+  </a>
+  <nav>
+    <ul>
+      <li><a href="#about" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'}); return false;">About</a></li>
+      <li><a href="#services" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'}); return false;">Services</a></li>
+      <li><a href="#gallery" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'}); return false;">Gallery</a></li>
+      <li><a href="#hours" onclick="document.getElementById('hours').scrollIntoView({behavior:'smooth'}); return false;">Hours</a></li>
+      <li><a href="#contact" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'}); return false;">Contact</a></li>
+      <li class="nav-cta"><a href="tel:+12033819587">Call Now</a></li>
+    </ul>
+  </nav>
+  <button class="hamburger" type="button" aria-label="Toggle menu" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu">
+  <a href="#about" onclick="document.querySelector('.mobile-menu').classList.remove('open'); document.getElementById('about').scrollIntoView({behavior:'smooth'}); return false;">About</a>
+  <a href="#services" onclick="document.querySelector('.mobile-menu').classList.remove('open'); document.getElementById('services').scrollIntoView({behavior:'smooth'}); return false;">Services</a>
+  <a href="#gallery" onclick="document.querySelector('.mobile-menu').classList.remove('open'); document.getElementById('gallery').scrollIntoView({behavior:'smooth'}); return false;">Gallery</a>
+  <a href="#hours" onclick="document.querySelector('.mobile-menu').classList.remove('open'); document.getElementById('hours').scrollIntoView({behavior:'smooth'}); return false;">Hours</a>
+  <a href="#contact" onclick="document.querySelector('.mobile-menu').classList.remove('open'); document.getElementById('contact').scrollIntoView({behavior:'smooth'}); return false;">Contact</a>
+  <a href="tel:+12033819587" class="mob-call">📞 Call Now — (203) 381-9587</a>
+</div>
+
+<!-- ========== HERO ========== -->
+<section id="hero">
+  <div class="hero-pipe-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Stratford, CT's Trusted Plumber</div>
+    <h1 class="hero-title">
+      Expert Plumbing &<br><span>Remodeling Services</span>
+    </h1>
+    <p class="hero-subtitle">
+      James Lee's Plumbing & Remodeling delivers reliable, professional solutions for all your plumbing needs — from emergency repairs to full bathroom and kitchen remodels in Stratford and surrounding areas.
+    </p>
+    <div class="hero-buttons">
+      <a href="tel:+12033819587" class="btn-primary">📞 Call Now — (203) 381-9587</a>
+      <a href="#services" class="btn-secondary" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'}); return false;">View Our Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">15+</span>
+        <span class="stat-label">Years Experience</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num">500+</span>
+        <span class="stat-label">Jobs Completed</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num">24/7</span>
+        <span class="stat-label">Emergency Service</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num">CT</span>
+        <span class="stat-label">Licensed & Insured</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ABOUT ========== -->
+<section id="about">
+  <div class="about-container">
+    <div class="about-visual">
+      <div class="about-graphic">
+        <div class="about-icon-large">🔧</div>
+        <div class="about-graphic-title">James Lee's Plumbing<br>& Remodeling</div>
+        <div class="about-graphic-sub">686 Columbus Ave, Stratford, CT 06615</div>
+      </div>
+      <div class="badge-float">
+        <strong>3.1★</strong>
+        <span>7 Reviews</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <span class="section-label">About Our Business</span>
+      <h2 class="section-title">Plumbing & Remodeling Done Right</h2>
+      <p class="section-desc">
+        James Lee's Plumbing & Remodeling has served the Stratford, Connecticut community with dedication and craftsmanship. We handle everything from routine plumbing maintenance and emergency repairs to full-scale bathroom and kitchen remodeling projects.
+      </p>
+      <p class="section-desc" style="margin-top: 1rem;">
+        Our team brings hands-on experience and a commitment to quality workmanship to every project. Whether you need a leaky faucet fixed or a complete bathroom overhaul, we're the local team you can count on.
+      </p>
+      <div class="about-highlights">
+        <div class="highlight-item">
+          <div class="highlight-icon">✓</div>
+          <div class="highlight-info">
+            <strong>Licensed & Insured</strong>
+            <span>Fully certified in CT</span>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon">⚡</div>
+          <div class="highlight-info">
+            <strong>Fast Response</strong>
+            <span>Emergency services</span>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon">🏠</div>
+          <div class="highlight-info">
+            <strong>Full Remodeling</strong>
+            <span>Kitchen & Bath</span>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon">💲</div>
+          <div class="highlight-info">
+            <strong>Fair Pricing</strong>
+            <span>No hidden fees</span>
+          </div>
+        </div>
+      </div>
+      <div class="rating-block">
+        <div class="stars">
+          <div class="star star-full"></div>
+          <div class="star star-full"></div>
+          <div class="star star-full"></div>
+          <div class="star star-empty"></div>
+          <div class="star star-empty"></div>
+        </div>
+        <div class="rating-text">
+          <strong>3.1 / 5.0</strong>
+          <small>Based on 7 customer reviews</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SERVICES ========== -->
+<section id="services">
+  <div class="services-header">
+    <span class="section-label">What We Do</span>
+    <h2 class="section-title">Our Professional Services</h2>
+    <p class="section-desc">From minor repairs to major remodeling, we offer a full range of plumbing and renovation services to homeowners and businesses throughout Stratford and Fairfield County.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon"><span class="service-icon-inner">🔧</span></div>
+      <h3 class="service-title">Plumbing Repairs</h3>
+      <p class="service-desc">Fast, reliable repairs for leaky pipes, faucets, fixtures, and more. We diagnose the problem quickly and provide lasting solutions to prevent future issues.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><span class="service-icon-inner">🚿</span></div>
+      <h3 class="service-title">Bathroom Remodeling</h3>
+      <p class="service-desc">Complete bathroom transformations from design to finish. We handle tile work, fixture upgrades, vanity installations, and full gut renovations.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><span class="service-icon-inner">🍳</span></div>
+      <h3 class="service-title">Kitchen Remodeling</h3>
+      <p class="service-desc">Revamp your kitchen with updated plumbing layouts, new sink and faucet installations, dishwasher hookups, and full cabinetry and countertop work.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><span class="service-icon-inner">🚨</span></div>
+      <h3 class="service-title">Emergency Plumbing</h3>
+      <p class="service-desc">Plumbing emergencies don't wait for business hours. Our rapid response team is available when you need help most — burst pipes, flooding, and more.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><span class="service-icon-inner">🔥</span></div>
+      <h3 class="service-title">Water Heater Services</h3>
+      <p class="service-desc">Installation, repair, and replacement of traditional and tankless water heaters. We ensure you always have reliable hot water throughout your home.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><span class="service-icon-inner">🌊</span></div>
+      <h3 class="service-title">Drain Cleaning</h3>
+      <p class="service-desc">Professional drain cleaning and clog removal using modern equipment. We clear slow drains, stubborn blockages, and perform preventive maintenance.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><span class="service-icon-inner">🏗️</span></div>
+      <h3 class="service-title">Pipe Installation</h3>
+      <p class="service-desc">New pipe installation for additions, remodels, or replacing outdated plumbing systems. We work with copper, PVC, and PEX piping materials.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><span class="service-icon-inner">🚽</span></div>
+      <h3 class="service-title">Toilet Services</h3>
+      <p class="service-desc">Toilet installation, repair, and replacement. From running toilets to complete fixture upgrades, we handle all toilet-related plumbing needs.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><span class="service-icon-inner">🔍</span></div>
+      <h3 class="service-title">Plumbing Inspections</h3>
+      <p class="service-desc">Comprehensive plumbing inspections for home buyers, sellers, or routine maintenance. Identify potential issues before they become costly problems.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== GALLERY ========== -->
+<section id="gallery">
+  <div class="gallery-header">
+    <span class="section-label">Our Work</span>
+    <h2 class="section-title">Project Gallery</h2>
+    <p class="section-desc">A showcase of our plumbing and remodeling projects throughout the Stratford, CT area. Quality craftsmanship you can see.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-card">
+      <div class="gallery-icon">B</div>
+      <div class="gallery-label">Bathroom Remodel</div>
+    </div>
+    <div class="gallery-card">
+      <div class="gallery-icon">K</div>
+      <div class="gallery-label">Kitchen Renovation</div>
+    </div>
+    <div class="gallery-card">
+      <div class="gallery-icon">P</div>
+      <div class="gallery-label">Pipe Installation</div>
+    </div>
+    <div class="gallery-card">
+      <div class="gallery-icon">W</div>
+      <div class="gallery-label">Water Heater Setup</div>
+    </div>
+    <div class="gallery-card">
+      <div class="gallery-icon">D</div>
+      <div class="gallery-label">Drain Service</div>
+    </div>
+    <div class="gallery-card">
+      <div class="gallery-icon">F</div>
+      <div class="gallery-label">Fixture Upgrade</div>
+    </div>
+  </div>
+  <p class="gallery-note">Contact us to see photos of our recent projects in your area.</p>
+</section>
+
+<!-- ========== HOURS ========== -->
+<section id="hours">
+  <div class="hours-container">
+    <div class="hours-info">
+      <span class="section-label">When We're Available</span>
+      <h2 class="section-title">Business Hours</h2>
+      <p class="section-desc">We're here when you need us most. Serving Stratford and the greater Fairfield County area with reliable plumbing and remodeling services.</p>
+      <div style="margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem;">
+        <div style="display: flex; align-items: center; gap: 0.8rem; padding: 1rem; background: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.06);">
+          <div style="width: 42px; height: 42px; background: linear-gradient(135deg, var(--orange), var(--orange-light)); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; flex-shrink: 0;">📞</div>
+          <div>
+            <strong style="font-family: 'Montserrat', sans-serif; font-size: 0.88rem; display: block; color: var(--text-dark);">Call for Appointments</strong>
+            <a href="tel:+12033819587" style="font-size: 0.85rem; color: var(--blue-accent); font-weight: 600; text-decoration: none;">(203) 381-9587</a>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.8rem; padding: 1rem; background: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.06);">
+          <div style="width: 42px; height: 42px; background: linear-gradient(135deg, var(--blue-dark), var(--blue-mid)); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; flex-shrink: 0;">🚨</div>
+          <div>
+            <strong style="font-family: 'Montserrat', sans-serif; font-size: 0.88rem; display: block; color: var(--text-dark);">Emergency Services</strong>
+            <span style="font-size: 0.85rem; color: var(--gray-text);">Available 24/7 for urgent plumbing</span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.8rem; padding: 1rem; background: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.06);">
+          <div style="width: 42px; height: 42px; background: linear-gradient(135deg, var(--blue-dark), var(--blue-mid)); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; flex-shrink: 0;">📍</div>
+          <div>
+            <strong style="font-family: 'Montserrat', sans-serif; font-size: 0.88rem; display: block; color: var(--text-dark);">Service Area</strong>
+            <span style="font-size: 0.85rem; color: var(--gray-text);">Stratford & Fairfield County, CT</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="hours-table-wrap">
+        <div class="hours-header-bar">
+          <div class="hours-dot"></div>
+          <h3>Weekly Schedule</h3>
+        </div>
+        <table class="hours-table">
+          <tr>
+            <td>Monday</td>
+            <td><span class="open-badge">Open</span> 7:00 AM – 6:00 PM</td>
+          </tr>
+          <tr>
+            <td>Tuesday</td>
+            <td><span class="open-badge">Open</span> 7:00 AM – 6:00 PM</td>
+          </tr>
+          <tr>
+            <td>Wednesday</td>
+            <td><span class="open-badge">Open</span> 7:00 AM – 6:00 PM</td>
+          </tr>
+          <tr>
+            <td>Thursday</td>
+            <td><span class="open-badge">Open</span> 7:00 AM – 6:00 PM</td>
+          </tr>
+          <tr>
+            <td>Friday</td>
+            <td><span class="open-badge">Open</span> 7:00 AM – 6:00 PM</td>
+          </tr>
+          <tr>
+            <td>Saturday</td>
+            <td><span class="open-badge">Open</span> 8:00 AM – 4:00 PM</td>
+          </tr>
+          <tr>
+            <td>Sunday</td>
+            <td><span class="closed-badge">By Appt.</span> Emergency Only</td>
+          </tr>
+        </table>
+      </div>
+      <div class="hours-cta">
+        <p>Need service outside regular hours? Call us anytime for emergencies.</p>
+        <a href="tel:+12033819587" class="btn-primary" style="display: inline-flex; justify-content: center; text-decoration: none; font-size: 0.95rem; padding: 0.75rem 1.8rem; min-height: 48px;">📞 Call (203) 381-9587</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section id="contact">
+  <div class="contact-header">
+    <span class="section-label">Get In Touch</span>
+    <h2 class="section-title">Contact Us Today</h2>
+    <p class="section-desc">Ready to tackle your plumbing or remodeling project? Reach out by phone or get directions to find us in Stratford, CT.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="contact-card-icon">📞</div>
+      <h3>Call Us Directly</h3>
+      <p>Speak with James Lee's team for estimates, scheduling, and emergency service. We're ready to help.</p>
+      <a href="tel:+12033819587" class="btn-contact-primary">Call (203) 381-9587</a>
+    </div>
+    <div class="contact-card">
+      <div class="contact-card-icon">📍</div>
+      <h3>Get Directions</h3>
+      <p>Located at 686 Columbus Ave, Stratford, CT 06615. Click below to open in Google Maps.</p>
+      <a href="https://www.google.com/maps/search/?api=1&query=James%20Lee's%20Plumbing%20%26%20Remodeling%20686%20Columbus%20Ave%2C%20Stratford%2C%20CT%2006615%2C%20USA" target="_blank" class="btn-contact-secondary">Get Directions</a>
+    </div>
+  </div>
+  <div class="contact-address-block">
+    <p>
+      <strong>James Lee's Plumbing & Remodeling</strong><br>
+      686 Columbus Ave, Stratford, CT 06615, USA<br>
+      <a href="tel:+12033819587" style="color: var(--orange-light); font-weight: 700; text-decoration: none;">(203) 381-9587</a>
+    </p>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#hero" class="logo" onclick="document.getElementById('hero').scrollIntoView({behavior:'smooth'}); return false;" style="text-decoration: none;">
+        <div class="logo-icon">JL</div>
+        <div class="logo-text">
+          <span class="logo-name">James Lee's Plumbing</span>
+          <span class="logo-sub">& Remodeling</span>
+        </div>
+      </a>
+      <p class="footer-desc">
+        Serving Stratford, CT and Fairfield County with professional plumbing services and quality remodeling solutions. Licensed, insured, and committed to your satisfaction.
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="#about" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'}); return false;">About Us</a></li>
+        <li><a href="#services" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'}); return false;">Our Services</a></li>
+        <li><a href="#gallery" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'}); return false;">Project Gallery</a></li>
+        <li><a href="#hours" onclick="document.getElementById('hours').scrollIntoView({behavior:'smooth'}); return false;">Business Hours</a></li>
+        <li><a href="#contact" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'}); return false;">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul class="footer-links">
+        <li><a href="#services" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'}); return false;">Plumbing Repairs</a></li>
+        <li><a href="#services" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'}); return false;">Bathroom Remodeling</a></li>
+        <li><a href="#services" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'}); return false;">Kitchen Remodeling</a></li>
+        <li><a href="#services" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'}); return false;">Emergency Plumbing</a></li>
+        <li><a href="#services" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'}); return false;">Water Heater Service</a></li>
+        <li><a href="#services" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'}); return false;">Drain Cleaning</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Info</h4>
+      <ul class="footer-contact-list">
+        <li>
+          <span class="footer-icon">📍</span>
+          <span>686 Columbus Ave,<br>Stratford, CT 06615</span>
+        </li>
+        <li>
+          <span class="footer-icon">📞</span>
+          <a href="tel:+12033819587">(203) 381-9587</a>
+        </li>
+        <li>
+          <span class="footer-icon">🕐</span>
+          <span>Mon–Fri: 7AM–6PM<br>Sat: 8AM–4PM</span>
+        </li>
+        <li>
+          <span class="footer-icon">🗺</span>
+          <a href="https://www.google.com/maps/search/?api=1&query=James%20Lee's%20Plumbing%20%26%20Remodeling%20686%20Columbus%20Ave%2C%20Stratford%2C%20CT%2006615%2C%20USA" target="_blank">Get Directions</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copyright">© 2024 James Lee's Plumbing & Remodeling. All rights reserved. | Stratford, CT 06615</p>
+    <p class="footer-tagline">Licensed & Insured in <span>Connecticut</span> · Serving Fairfield County</p>
+  </div>
+</footer>
+
+<script>
+(function(){document.addEventListener('click',function(e){
+  var el=e.target.closest('a'); if(!el)return;
+  var href=el.getAttribute('href');
+  if(href&&href.startsWith('#')&&href.length>1){
+    e.preventDefault();
+    var t=document.getElementById(href.slice(1));
+    if(t)t.scrollIntoView({behavior:'smooth'});
+  }
+},true);})();
+</script>
+</body>
+</html>
